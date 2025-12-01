@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viva La Memoria</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fef3c7 0%, #fce7f3 50%, #f3e8ff 100%);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.header {
+    background: linear-gradient(90deg, #78350f 0%, #991b1b 50%, #581c87 100%);
+    color: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-icon {
+    background: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.logo-section h1 {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.subtitle {
+    color: #fcd34d;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.cart-button {
+    background: white;
+    color: #78350f;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+    font-size: 16px;
+}
+
+.cart-button:hover {
+    background: #fef3c7;
+    transform: scale(1.05);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #dc2626;
+    color: white;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.hero {
+    height: 400px;
+    position: relative;
+    background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&h=400&fit=crop');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(120, 53, 15, 0.8) 0%, rgba(88, 28, 135, 0.8) 100%);
+}
+
+.hero-content {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.hero-content h2 {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: 24px;
+    margin-bottom: 30px;
+    max-width: 800px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.hero-icons {
+    display: flex;
+    gap: 20px;
+    font-size: 48px;
+}
+
+.icon-pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+.sobre {
+    padding: 80px 0;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+}
+
+.sobre-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.sobre-content h3 {
+    font-size: 36px;
+    font-weight: bold;
+    color: #78350f;
+    margin-bottom: 30px;
+}
+
+.sobre-content p {
+    font-size: 18px;
+    color: #374151;
+    line-height: 1.8;
+}
+
+.produtos {
+    padding: 80px 0;
+}
+
+.produtos-titulo {
+    font-size: 40px;
+    font-weight: bold;
+    text-align: center;
+    color: #78350f;
+    margin-bottom: 60px;
+}
+
+.produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.produto-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+.produto-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+.produto-imagem {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+}
+
+.produto-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.produto-categoria {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.categoria-cafe {
+    background: #78350f;
+}
+
+.categoria-vinho {
+    background: #581c87;
+}
+
+.produto-info {
+    padding: 25px;
+}
+
+.produto-nome {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1f2937;
+    margin-bottom: 10px;
+}
+
+.produto-preco {
+    font-size: 28px;
+    font-weight: bold;
+    color: #78350f;
+    margin-bottom: 15px;
+}
+
+.produto-select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 2px solid #78350f;
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+}
+
+.btn-adicionar {
+    width: 100%;
+    background: linear-gradient(90deg, #78350f 0%, #581c87 100%);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-adicionar:hover {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transform: scale(1.05);
+}
+
+.footer {
+    background: linear-gradient(90deg, #78350f 0%, #991b1b 50%, #581c87 100%);
+    color: white;
+    padding: 60px 0 30px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.footer-coluna h4 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.footer-coluna p {
+    color: #fcd34d;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(252, 211, 77, 0.3);
+}
+
+@media (max-width: 768px) {
+    .hero-content h2 { font-size: 32px; }
+    .hero-content p { font-size: 18px; }
+    .produtos-titulo { font-size: 32px; }
+    .header-content { flex-direction: column; gap: 20px; }
+}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">☕</div>
+                    <div>
+                        <h1>Viva La Memoria</h1>
+                        <p class="subtitle">📍 Cidade do Café e do Vinho</p>
+                    </div>
+                </div>
+                <button class="cart-button" onclick="abrirCarrinho()">
+                    🛒 Carrinho
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2>Leve um Pedacinho da Nossa Terra</h2>
+            <p>Lembranças artesanais que celebram a tradição do café e do vinho</p>
+            <div class="hero-icons">
+                <span class="icon-pulse">☕</span>
+                <span class="icon-pulse">🍷</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="sobre">
+        <div class="container">
+            <div class="sobre-content">
+                <h3>Nossa História</h3>
+                <p>Nascemos do amor pela nossa cidade turística, conhecida mundialmente por seus cafés aromáticos e vinhos premiados. Cada lembrança em nossa loja carrega a essência e a tradição que tornam nossa terra especial.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="produtos">
+        <div class="container">
+            <h3 class="produtos-titulo">Nossas Lembranças</h3>
+            <div class="produtos-grid" id="produtosGrid"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-coluna">
+                    <h4>Lembranças da Terra</h4>
+                    <p>Celebrando a tradição do café e do vinho</p>
+                </div>
+                <div class="footer-coluna">
+                    <h4>Contato</h4>
+                    <p>✉️ contato@vivalamemoria.br</p>
+                    <p>📞 (00) 0000-0000</p>
+                </div>
+                <div class="footer-coluna">
+                    <h4>Visite-nos</h4>
+                    <p>📍 Centro Histórico</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Viva la Memoria - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+const produtos = [
+    { id: 1, nome: "Xícara Personalizada Café", preco: 35.00, categoria: "cafe", imagem: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400&h=400&fit=crop", temOpcao: true, opcoes: ["Pequena", "Média", "Grande"] },
+    { id: 2, nome: "Taça de Vinho Artesanal", preco: 80.00, categoria: "vinho", imagem: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&h=400&fit=crop" },
+    { id: 3, nome: "Café Gourmet 250g", preco: 55.00, categoria: "cafe", imagem: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&h=400&fit=crop", temOpcao: true, opcoes: ["Grão", "Moído"] },
+    { id: 4, nome: "Saca-Rolhas Premium", preco: 25.00, categoria: "vinho", imagem: "https://images.unsplash.com/photo-1584916201218-f4242ceb4809?w=400&h=400&fit=crop" },
+    { id: 5, nome: "Porta-Copos Temático", preco: 25.00, categoria: "cafe", imagem: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=400&fit=crop" },
+    { id: 6, nome: "Conjunto Sommelier", preco: 180.00, categoria: "vinho", imagem: "https://images.unsplash.com/photo-1547595628-c61a29f496f0?w=400&h=400&fit=crop" },
+    { id: 7, nome: "Ímã de Geladeira", preco: 12.00, categoria: "cafe", imagem: "https://th.bing.com/th/id/OIP.cu1PlBc9vjeRSkwg_hSXWgHaHZ?w=188&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7" },
+    { id: 8, nome: "Chaveiro Artesanal", preco: 17.00, categoria: "vinho", imagem: "https://th.bing.com/th/id/OIP.hnNHyMrK6qbXMv31nAqGpgHaHa?w=210&h=209&c=7&r=0&o=7&dpr=1.3&pid=1.7" },
+    { id: 9, nome: "Camiseta Temática", preco: 35.00, categoria: "cafe", imagem: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop", temOpcao: true, opcoes: ["P", "M", "G", "GG"] },
+    { id: 10, nome: "Quadro Decorativo", preco: 150.00, categoria: "vinho", imagem: "https://images.unsplash.com/photo-1582037928769-181f2644ecb7?w=400&h=400&fit=crop" },
+    { id: 11, nome: "Caneca Personalizada", preco: 65.00, categoria: "cafe", imagem: "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=400&h=400&fit=crop", temOpcao: true, opcoes: ["300ml", "500ml"] },
+    { id: 12, nome: "Vinho Local Premium", preco: 195.00, categoria: "vinho", imagem: "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=400&h=400&fit=crop", temOpcao: true, opcoes: ["Tinto", "Branco", "Rosé", "Espumante"] }
+];
+
+let carrinho = [];
+
+function renderizarProdutos() {
+    const grid = document.getElementById('produtosGrid');
+    produtos.forEach(produto => {
+        const icone = produto.categoria === 'cafe' ? '☕' : '🍷';
+        const classe = produto.categoria === 'cafe' ? 'categoria-cafe' : 'categoria-vinho';
+        const opcoes = produto.temOpcao ? `<select class="produto-select" id="op-${produto.id}">${produto.opcoes.map(o => `<option>${o}</option>`).join('')}</select>` : '';
+        
+        grid.innerHTML += `
+            <div class="produto-card">
+                <div class="produto-imagem">
+                    <img src="${produto.imagem}" alt="${produto.nome}">
+                    <div class="produto-categoria ${classe}">${icone}</div>
+                </div>
+                <div class="produto-info">
+                    <h4 class="produto-nome">${produto.nome}</h4>
+                    <p class="produto-preco">R$ ${produto.preco.toFixed(2).replace('.', ',')}</p>
+                    ${opcoes}
+                    <button class="btn-adicionar" onclick="add(${produto.id})">❤️ Adicionar</button>
+                </div>
+            </div>
+        `;
+    });
+}
+
+function add(id) {
+    const p = produtos.find(x => x.id === id);
+    const op = p.temOpcao ? document.getElementById('op-' + id).value : '';
+    carrinho.push({...p, opcao: op});
+    document.getElementById('cartBadge').textContent = carrinho.length;
+    alert('✅ Adicionado ao carrinho!');
+}
+
+function abrirCarrinho() {
+    if (carrinho.length === 0) { alert('🛒 Carrinho vazio!'); return; }
+    
+    let items = carrinho.map((x, i) => `
+        <div style="display:flex;justify-content:space-between;padding:15px;border-bottom:1px solid #ddd;background:${i % 2 ? 'white' : '#f9fafb'}">
+            <div><b>${x.nome}</b>${x.opcao ? ' (' + x.opcao + ')' : ''}</div>
+            <div style="color:#78350f;font-weight:bold">R$ ${x.preco.toFixed(2).replace('.', ',')}</div>
+        </div>
+    `).join('');
+    
+    const total = carrinho.reduce((s, x) => s + x.preco, 0);
+    
+    document.body.innerHTML += `
+        <div id="modal" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
+            <div style="background:white;padding:30px;border-radius:20px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto">
+                <h2 style="color:#78350f;text-align:center;margin-bottom:20px">🛒 Seu Carrinho</h2>
+                <div style="border:2px solid #e5e7eb;border-radius:15px;overflow:hidden;margin-bottom:20px">${items}</div>
+                <div style="background:linear-gradient(135deg,#fef3c7,#fce7f3);padding:20px;border-radius:15px;text-align:center;margin-bottom:20px">
+                    <h3 style="color:#78350f;font-size:28px;margin:0">Total: R$ ${total.toFixed(2).replace('.', ',')}</h3>
+                </div>
+                <div style="background:#f3e8ff;padding:25px;border-radius:15px;margin-bottom:20px">
+                    <h4 style="color:#581c87;text-align:center;margin-bottom:15px">💳 Forma de Pagamento</h4>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                        <button onclick="fim('PIX')" style="padding:15px;background:#78350f;color:white;border:none;border-radius:12px;cursor:pointer;font-weight:bold">📱 PIX</button>
+                        <button onclick="fim('Crédito')" style="padding:15px;background:#991b1b;color:white;border:none;border-radius:12px;cursor:pointer;font-weight:bold">💳 Crédito</button>
+                        <button onclick="fim('Débito')" style="padding:15px;background:#581c87;color:white;border:none;border-radius:12px;cursor:pointer;font-weight:bold">💳 Débito</button>
+                        <button onclick="fim('Dinheiro')" style="padding:15px;background:#065f46;color:white;border:none;border-radius:12px;cursor:pointer;font-weight:bold">💵 Dinheiro</button>
+                    </div>
+                </div>
+                <button onclick="fechar()" style="width:100%;padding:15px;background:#6b7280;color:white;border:none;border-radius:12px;cursor:pointer;font-weight:bold">✕ Fechar</button>
+            </div>
+        </div>
+    `;
+}
+
+function fechar() {
+    document.getElementById('modal').remove();
+}
+
+function fim(pg) {
+    const t = carrinho.reduce((s, x) => s + x.preco, 0);
+    alert(`✅ Pedido Confirmado!\n\n💳 ${pg}\n💰 Total: R$ ${t.toFixed(2).replace('.', ',')}\n\n🎉 Obrigado!`);
+    carrinho = [];
+    document.getElementById('cartBadge').textContent = 0;
+    fechar();
+}
+
+renderizarProdutos();
+    </script>
+</body>
+</html>
